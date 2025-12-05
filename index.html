@@ -3,111 +3,119 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>A&B — منصة رفع التطبيقات</title>
+<title>A&B | متجر التطبيقات الرسمي</title>
+<!-- الخطوط والأيقونات -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700;800;900&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-  /* تصميم iOS الحقيقي (iPhone) */
+  /* ====== التهيئة الأساسية ====== */
   :root {
-    /* ألوان iOS الحقيقية */
-    --ios-bg: #f2f2f7;
-    --ios-surface: #ffffff;
-    --ios-surface-2: #f8f8f8;
-    --ios-text-primary: #1d1d1f;
-    --ios-text-secondary: #666666;
-    --ios-text-tertiary: #8e8e93;
-    --ios-blue: #007aff;
-    --ios-green: #34c759;
-    --ios-red: #ff3b30;
-    --ios-orange: #ff9500;
-    --ios-purple: #af52de;
+    /* ألوان الموقع */
+    --primary: #2D5BFF;
+    --primary-dark: #1A3DB0;
+    --primary-light: #4A7AFF;
+    --secondary: #FF6B35;
+    --accent: #00C896;
+    --danger: #FF4D4D;
+    --warning: #FFB347;
+    --success: #00CC6A;
     
-    /* تأثيرات iOS */
-    --ios-blur: blur(20px);
-    --ios-radius: 12px;
-    --ios-radius-lg: 16px;
-    --ios-radius-xl: 20px;
+    /* خلفيات */
+    --bg-main: #0A0E17;
+    --bg-card: #131826;
+    --bg-surface: #1C2238;
+    --bg-modal: rgba(10, 14, 23, 0.95);
     
-    /* ظلال iOS */
-    --ios-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
-    --ios-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
-    --ios-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.08);
-    --ios-shadow-button: 0 4px 12px rgba(0, 122, 255, 0.25);
+    /* نصوص */
+    --text-primary: #FFFFFF;
+    --text-secondary: #B8C1EC;
+    --text-muted: #8A94C0;
+    --text-dark: #2D3748;
     
-    /* أحجام خطوط iOS */
-    --ios-h1: 28px;
-    --ios-h2: 22px;
-    --ios-h3: 20px;
-    --ios-h4: 17px;
-    --ios-body: 16px;
-    --ios-small: 14px;
-    --ios-caption: 12px;
+    /* ظلال */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.45);
+    --shadow-glow: 0 0 40px rgba(45, 91, 255, 0.3);
+    
+    /* أنصاف أقطار */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --radius-2xl: 28px;
+    --radius-full: 9999px;
+    
+    /* فجوات */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
   }
 
-  [data-theme="dark"] {
-    --ios-bg: #000000;
-    --ios-surface: #1c1c1e;
-    --ios-surface-2: #2c2c2e;
-    --ios-text-primary: #ffffff;
-    --ios-text-secondary: #98989d;
-    --ios-text-tertiary: #6c6c70;
-    --ios-blue: #0a84ff;
-    --ios-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-    --ios-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
-    --ios-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.3);
+  /* الوضع الفاتح */
+  [data-theme="light"] {
+    --bg-main: #F8FAFF;
+    --bg-card: #FFFFFF;
+    --bg-surface: #F1F5F9;
+    --bg-modal: rgba(248, 250, 255, 0.95);
+    --text-primary: #1E293B;
+    --text-secondary: #475569;
+    --text-muted: #64748B;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.15);
   }
 
-  /* الأساسيات - خطوط iPhone */
+  /* ====== الأساسيات ====== */
   * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
   }
 
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'San Francisco', 'Segoe UI', sans-serif;
-    background: var(--ios-bg);
-    color: var(--ios-text-primary);
-    line-height: 1.4;
-    direction: rtl;
-    min-height: 100vh;
-    font-size: var(--ios-body);
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    -webkit-font-smoothing: antialiased;
+  html {
+    scroll-behavior: smooth;
   }
 
-  /* شريط الحالة */
-  .status-bar {
+  body {
+    font-family: 'Tajawal', 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-primary);
+    line-height: 1.6;
+    direction: rtl;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ====== التصميم العام ====== */
+  .container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 var(--space-lg);
+  }
+
+  /* ====== التنقل ====== */
+  .navbar {
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
-    height: 44px;
-    background: var(--ios-surface);
-    padding: 0 20px;
+    background: rgba(19, 24, 38, 0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 1000;
+    height: 70px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    z-index: 10000;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-    font-size: var(--ios-caption);
-    font-weight: 600;
   }
 
-  /* التنقل العلوي */
-  .header {
-    position: fixed;
-    top: 44px;
-    left: 0;
-    right: 0;
-    background: var(--ios-surface);
-    padding: 12px 20px;
-    z-index: 9999;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-  }
-
-  .header-content {
-    max-width: 1200px;
-    margin: 0 auto;
+  .navbar .container {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -116,1213 +124,1950 @@
   .logo {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: var(--space-md);
+    text-decoration: none;
+    transition: transform 0.3s ease;
+  }
+
+  .logo:hover {
+    transform: translateY(-2px);
   }
 
   .logo-icon {
-    width: 40px;
-    height: 40px;
-    background: var(--ios-blue);
-    border-radius: 10px;
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: 'El Messiri', cursive;
+    font-weight: 800;
+    font-size: 1.5rem;
+    box-shadow: var(--shadow-md);
+  }
+
+  .logo-text h1 {
+    font-family: 'El Messiri', cursive;
+    font-size: 1.75rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .logo-text p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: var(--space-xs);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: var(--space-xs);
+  }
+
+  .nav-link {
+    padding: var(--space-sm) var(--space-lg);
+    border-radius: var(--radius-full);
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .nav-link:hover {
+    background: var(--bg-surface);
+    color: var(--text-primary);
+  }
+
+  .nav-link.active {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .user-section {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  .user-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
     display: flex;
     align-items: center;
     justify-content: center;
     color: white;
     font-weight: 700;
-    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
   }
 
-  .logo-text h1 {
-    font-size: var(--ios-h4);
-    font-weight: 700;
-    color: var(--ios-text-primary);
+  .user-avatar:hover {
+    transform: scale(1.1);
+    box-shadow: var(--shadow-md);
   }
 
-  .logo-text p {
-    font-size: var(--ios-caption);
-    color: var(--ios-text-secondary);
-    margin-top: 2px;
-  }
-
-  /* شريط التبويب السفلي */
-  .tab-bar {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: var(--ios-surface);
-    border-top: 1px solid rgba(0, 0, 0, 0.1);
-    display: flex;
-    justify-content: space-around;
-    padding: 12px 0;
-    z-index: 10000;
-  }
-
-  .tab-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-decoration: none;
-    color: var(--ios-text-secondary);
-    font-size: var(--ios-caption);
-    padding: 8px;
-    min-width: 70px;
-  }
-
-  .tab-item.active {
-    color: var(--ios-blue);
-  }
-
-  .tab-icon {
-    font-size: 20px;
-    margin-bottom: 4px;
-  }
-
-  /* المحتوى الرئيسي */
+  /* ====== المحتوى الرئيسي ====== */
   main {
-    padding: 120px 20px 80px;
-    max-width: 1200px;
-    margin: 0 auto;
+    padding-top: 90px;
+    min-height: calc(100vh - 200px);
   }
 
   .page {
     display: none;
+    animation: fadeIn 0.5s ease;
   }
 
   .page.active {
     display: block;
   }
 
-  /* الكروت */
+  /* ====== البطل ====== */
+  .hero {
+    text-align: center;
+    padding: var(--space-2xl) 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+    opacity: 0.1;
+    border-radius: 50%;
+    z-index: -1;
+  }
+
+  .hero h1 {
+    font-family: 'El Messiri', cursive;
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: var(--space-lg);
+    background: linear-gradient(135deg, var(--text-primary), var(--primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto var(--space-2xl);
+  }
+
+  /* ====== الكروت ====== */
   .card {
-    background: var(--ios-surface);
-    border-radius: var(--ios-radius-lg);
-    padding: 20px;
-    margin-bottom: 16px;
-    box-shadow: var(--ios-shadow-sm);
+    background: var(--bg-card);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    margin-bottom: var(--space-xl);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: var(--shadow-lg);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg), 0 12px 40px rgba(45, 91, 255, 0.2);
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-xl);
   }
 
   .card-title {
-    font-size: var(--ios-h3);
+    font-family: 'El Messiri', cursive;
+    font-size: 2rem;
     font-weight: 700;
-    margin-bottom: 16px;
-    color: var(--ios-text-primary);
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
-  /* الأزرار */
+  /* ====== الأزرار ====== */
   .btn {
-    border: none;
-    outline: none;
-    cursor: pointer;
-    font-family: inherit;
-    font-weight: 600;
-    border-radius: var(--ios-radius);
-    padding: 12px 20px;
-    font-size: var(--ios-body);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    transition: all 0.2s;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-xl);
+    border-radius: var(--radius-lg);
+    border: none;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    outline: none;
   }
 
   .btn-primary {
-    background: var(--ios-blue);
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
     color: white;
+    box-shadow: var(--shadow-md);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+    background: linear-gradient(135deg, var(--primary-light), var(--primary));
   }
 
   .btn-secondary {
-    background: var(--ios-surface-2);
-    color: var(--ios-blue);
-    border: 1px solid rgba(0, 122, 255, 0.2);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.1);
   }
 
-  /* حقول الإدخال */
-  .form-input, .form-select, .form-textarea {
-    width: 100%;
-    padding: 12px;
-    background: var(--ios-surface-2);
-    border: 1px solid transparent;
-    border-radius: var(--ios-radius);
-    font-size: var(--ios-body);
-    color: var(--ios-text-primary);
-    font-family: inherit;
-    margin-bottom: 12px;
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
   }
 
-  .form-input:focus, .form-select:focus, .form-textarea:focus {
-    outline: none;
-    border-color: var(--ios-blue);
-    background: var(--ios-surface);
+  .btn-accent {
+    background: linear-gradient(135deg, var(--accent), #009675);
+    color: white;
+    box-shadow: var(--shadow-md);
   }
 
-  /* رفع الصور */
-  .image-upload {
-    border: 2px dashed var(--ios-blue);
-    border-radius: var(--ios-radius);
-    padding: 40px 20px;
-    text-align: center;
-    background: rgba(0, 122, 255, 0.05);
-    margin-bottom: 16px;
-    cursor: pointer;
-  }
-
-  .image-upload-icon {
-    font-size: 40px;
-    color: var(--ios-blue);
-    margin-bottom: 12px;
-  }
-
-  /* التنبيهات */
-  .alert {
-    position: fixed;
-    top: 100px;
-    left: 20px;
-    right: 20px;
-    background: var(--ios-surface);
-    border-radius: var(--ios-radius);
-    padding: 16px;
-    box-shadow: var(--ios-shadow-lg);
-    border-left: 4px solid var(--ios-blue);
-    z-index: 10001;
-    display: none;
-  }
-
-  .alert.show {
-    display: block;
-    animation: slideDown 0.3s;
-  }
-
-  @keyframes slideDown {
-    from { opacity: 0; transform: translateY(-20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* الشبكات */
+  /* ====== الشبكة ====== */
   .grid {
     display: grid;
-    gap: 16px;
+    gap: var(--space-lg);
   }
 
-  /* التجاوب مع جميع الشاشات */
-  @media (max-width: 768px) {
-    main {
-      padding: 120px 16px 80px;
-    }
-    
-    .card {
-      padding: 16px;
-      margin-bottom: 12px;
-    }
-    
-    .header-content {
-      flex-direction: column;
-      gap: 12px;
-      text-align: center;
-    }
-    
-    .logo {
-      justify-content: center;
-    }
-    
-    .tab-item {
-      min-width: 60px;
-      padding: 6px;
-    }
-  }
+  .grid-cols-1 { grid-template-columns: repeat(1, 1fr); }
+  .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
 
-  @media (min-width: 769px) and (max-width: 1024px) {
-    main {
-      padding: 120px 24px 80px;
-    }
-    
-    .grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (min-width: 1025px) {
-    .grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-
-  /* تطبيقات */
+  /* ====== تطبيقات ====== */
   .app-card {
-    background: var(--ios-surface);
-    border-radius: var(--ios-radius);
-    padding: 16px;
-    margin-bottom: 12px;
-    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
   }
 
-  .app-image {
-    width: 60px;
-    height: 60px;
-    background: var(--ios-blue);
-    border-radius: 12px;
+  .app-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .app-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--primary), transparent);
+    opacity: 0.1;
+    border-radius: 50%;
+    transform: translate(30%, -30%);
+  }
+
+  .app-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-md);
+  }
+
+  .app-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
     display: flex;
     align-items: center;
     justify-content: center;
     color: white;
-    font-size: 24px;
-    margin-bottom: 12px;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    overflow: hidden;
   }
 
-  /* إحصائيات */
-  .stats {
+  .app-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .app-info {
+    flex: 1;
+  }
+
+  .app-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: var(--space-xs);
+  }
+
+  .app-meta {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  .app-description {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: var(--space-lg);
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .app-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: var(--space-md);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .app-stats {
+    display: flex;
+    gap: var(--space-md);
+  }
+
+  .app-stat {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+
+  .app-version {
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  /* ====== صفحة تفاصيل التطبيق ====== */
+  #page-app-details {
+    display: none;
+  }
+
+  .app-details-header {
+    background: linear-gradient(135deg, var(--bg-card), var(--bg-surface));
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    margin-bottom: var(--space-xl);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .app-details-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+    opacity: 0.1;
+    border-radius: 50%;
+  }
+
+  .app-details-main {
+    display: flex;
+    gap: var(--space-xl);
+    align-items: flex-start;
+  }
+
+  .app-details-icon {
+    width: 120px;
+    height: 120px;
+    border-radius: var(--radius-xl);
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 3rem;
+    flex-shrink: 0;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .app-details-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .app-details-info {
+    flex: 1;
+  }
+
+  .app-details-title {
+    font-family: 'El Messiri', cursive;
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: var(--space-sm);
+  }
+
+  .app-details-developer {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-bottom: var(--space-lg);
+  }
+
+  .app-details-meta {
+    display: flex;
+    gap: var(--space-xl);
+    margin-bottom: var(--space-lg);
+  }
+
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .meta-label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .meta-value {
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .app-details-actions {
+    display: flex;
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+  }
+
+  .app-details-content {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 12px;
-    margin: 20px 0;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--space-xl);
   }
 
-  .stat-item {
-    background: var(--ios-surface);
-    border-radius: var(--ios-radius);
-    padding: 16px;
+  .app-screenshots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+  }
+
+  .screenshot {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s ease;
+  }
+
+  .screenshot:hover {
+    transform: scale(1.05);
+  }
+
+  .screenshot img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .features-list {
+    list-style: none;
+  }
+
+  .features-list li {
+    padding: var(--space-md);
+    background: var(--bg-surface);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-sm);
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    transition: transform 0.3s ease;
+  }
+
+  .features-list li:hover {
+    transform: translateX(-5px);
+    background: rgba(45, 91, 255, 0.1);
+  }
+
+  .feature-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  /* ====== الإحصائيات ====== */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-lg);
+    margin: var(--space-2xl) 0;
+  }
+
+  .stat-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
     text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform 0.3s ease;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+  }
+
+  .stat-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    margin: 0 auto var(--space-md);
   }
 
   .stat-number {
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--ios-blue);
-    margin-bottom: 4px;
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
   }
 
   .stat-label {
-    font-size: var(--ios-small);
-    color: var(--ios-text-secondary);
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-top: var(--space-sm);
+  }
+
+  /* ====== الأسئلة الشائعة ====== */
+  .faq-section {
+    margin: var(--space-2xl) 0;
+  }
+
+  .faq-item {
+    background: var(--bg-surface);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-md);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .faq-item.active {
+    border-color: var(--primary);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .faq-question {
+    padding: var(--space-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  .faq-question:hover {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .faq-question h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  .faq-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 0.875rem;
+    flex-shrink: 0;
+  }
+
+  .faq-arrow {
+    color: var(--text-muted);
+    transition: transform 0.3s ease;
+  }
+
+  .faq-item.active .faq-arrow {
+    transform: rotate(180deg);
+    color: var(--primary);
+  }
+
+  .faq-answer {
+    padding: 0 var(--space-lg);
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.4s ease;
+  }
+
+  .faq-item.active .faq-answer {
+    padding: 0 var(--space-lg) var(--space-lg);
+    max-height: 1000px;
+  }
+
+  .faq-answer p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: var(--space-md);
+  }
+
+  /* ====== الفوتر ====== */
+  footer {
+    background: var(--bg-card);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding: var(--space-2xl) 0 var(--space-xl);
+    margin-top: var(--space-2xl);
+  }
+
+  .footer-content {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-2xl);
+    margin-bottom: var(--space-2xl);
+  }
+
+  .footer-section h3 {
+    font-family: 'El Messiri', cursive;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: var(--space-lg);
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .footer-links {
+    list-style: none;
+  }
+
+  .footer-links li {
+    margin-bottom: var(--space-md);
+  }
+
+  .footer-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .footer-links a:hover {
+    color: var(--primary);
+    transform: translateX(-5px);
+  }
+
+  .footer-bottom {
+    text-align: center;
+    padding-top: var(--space-xl);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  /* ====== الحركات ====== */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideIn {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+  }
+
+  /* ====== التجاوب ====== */
+  /* أجهزة كمبيوتر كبيرة */
+  @media (min-width: 1200px) {
+    .container {
+      padding: 0 var(--space-2xl);
+    }
+    
+    .hero h1 {
+      font-size: 4rem;
+    }
+  }
+
+  /* أجهزة كمبيوتر متوسطة */
+  @media (max-width: 1200px) {
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .footer-content {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .app-details-content {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* أجهزة لوحية */
+  @media (max-width: 992px) {
+    .grid-cols-4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .hero h1 {
+      font-size: 3rem;
+    }
+    
+    .app-details-main {
+      flex-direction: column;
+      text-align: center;
+    }
+    
+    .app-details-icon {
+      margin: 0 auto;
+    }
+    
+    .app-details-meta {
+      justify-content: center;
+    }
+  }
+
+  /* هواتف كبيرة */
+  @media (max-width: 768px) {
+    .navbar {
+      height: 60px;
+    }
+    
+    main {
+      padding-top: 70px;
+    }
+    
+    .nav-links {
+      position: fixed;
+      top: 60px;
+      right: -100%;
+      width: 100%;
+      height: calc(100vh - 60px);
+      background: var(--bg-card);
+      flex-direction: column;
+      padding: var(--space-xl);
+      transition: right 0.3s ease;
+      z-index: 999;
+    }
+    
+    .nav-links.active {
+      right: 0;
+    }
+    
+    .menu-toggle {
+      display: block;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: var(--space-sm);
+    }
+    
+    .hero {
+      padding: var(--space-xl) 0;
+    }
+    
+    .hero h1 {
+      font-size: 2.5rem;
+    }
+    
+    .hero p {
+      font-size: 1.1rem;
+    }
+    
+    .grid-cols-4,
+    .grid-cols-3,
+    .grid-cols-2 {
+      grid-template-columns: 1fr;
+    }
+    
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .footer-content {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+    
+    .app-screenshots {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .card {
+      padding: var(--space-lg);
+    }
+    
+    .app-details-header {
+      padding: var(--space-lg);
+    }
+    
+    .app-details-title {
+      font-size: 2rem;
+    }
+  }
+
+  /* هواتف صغيرة */
+  @media (max-width: 480px) {
+    .container {
+      padding: 0 var(--space-md);
+    }
+    
+    .hero h1 {
+      font-size: 2rem;
+    }
+    
+    .card-title {
+      font-size: 1.5rem;
+    }
+    
+    .btn {
+      padding: var(--space-md) var(--space-lg);
+      font-size: 0.9rem;
+    }
+    
+    .app-details-actions {
+      flex-direction: column;
+    }
+    
+    .app-screenshots {
+      grid-template-columns: 1fr;
+    }
+    
+    .app-stats {
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+  }
+
+  /* دعم الشاشات الكبيرة جداً */
+  @media (min-width: 1600px) {
+    .container {
+      max-width: 1600px;
+    }
   }
 </style>
 </head>
 <body>
 
-<!-- شريط الحالة -->
-<div class="status-bar">
-  <span id="currentTime">09:41</span>
-  <div>
-    <span>📶</span>
-    <span style="margin: 0 4px;">📡</span>
-    <span>🔋</span>
-  </div>
-</div>
-
-<!-- التنقل العلوي -->
-<header class="header">
-  <div class="header-content">
-    <div class="logo">
+<!-- شريط التنقل -->
+<nav class="navbar">
+  <div class="container">
+    <a href="#" class="logo" onclick="navigateTo('home')">
       <div class="logo-icon">A&B</div>
       <div class="logo-text">
-        <h1>A&B منصة التطبيقات</h1>
-        <p>رفع وتنزيل التطبيقات العربية</p>
+        <h1>متجر A&B الرسمي</h1>
+        <p>تطبيقات موثوقة وآمنة</p>
       </div>
+    </a>
+    
+    <button class="menu-toggle" onclick="toggleMenu()">
+      <i class="fas fa-bars"></i>
+    </button>
+    
+    <div class="nav-links" id="navLinks">
+      <a href="#" class="nav-link active" onclick="navigateTo('home')">
+        <i class="fas fa-home"></i>
+        الرئيسية
+      </a>
+      <a href="#" class="nav-link" onclick="navigateTo('explore')">
+        <i class="fas fa-search"></i>
+        استكشاف
+      </a>
+      <a href="#" class="nav-link" onclick="navigateTo('faq')">
+        <i class="fas fa-question-circle"></i>
+        الأسئلة الشائعة
+      </a>
+      <a href="#" class="nav-link" onclick="navigateTo('contact')">
+        <i class="fas fa-envelope"></i>
+        اتصل بنا
+      </a>
     </div>
     
-    <div id="authButtons">
-      <button class="btn btn-secondary" onclick="navigateTo('login')">تسجيل الدخول</button>
+    <div class="user-section">
+      <div class="user-avatar" onclick="showLoginModal()" id="userAvatar">
+        <i class="fas fa-user"></i>
+      </div>
     </div>
   </div>
-</header>
+</nav>
 
 <!-- المحتوى الرئيسي -->
 <main>
-  <!-- التنبيهات -->
-  <div id="alert" class="alert"></div>
-
-  <!-- الصفحة الرئيسية -->
-  <section id="page-home" class="page active">
-    <div class="card">
-      <h2 class="card-title">مرحباً في منصة A&B</h2>
-      <p style="color: var(--ios-text-secondary); margin-bottom: 20px;">
-        المنصة العربية الأولى لرفع وتنزيل التطبيقات
-      </p>
-      
-      <!-- الإحصائيات -->
-      <div class="stats">
-        <div class="stat-item">
-          <div class="stat-number" id="totalApps">0</div>
-          <div class="stat-label">التطبيقات</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number" id="totalDownloads">0</div>
-          <div class="stat-label">التنزيلات</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number" id="activeUsers">1</div>
-          <div class="stat-label">المستخدمين</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- أحدث التطبيقات -->
-    <div class="card">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-        <h2 class="card-title">أحدث التطبيقات</h2>
-        <button class="btn btn-secondary" onclick="navigateTo('explore')">عرض الكل</button>
-      </div>
-      <div id="latestApps"></div>
-    </div>
-
-    <!-- رفع سريع -->
-    <div class="card">
-      <h2 class="card-title">ابدأ برفع تطبيقك</h2>
-      <p style="color: var(--ios-text-secondary); margin-bottom: 20px;">
-        رفع تطبيقك أصبح أسهل مع منصتنا
-      </p>
-      <button class="btn btn-primary" onclick="navigateTo('upload')" style="width: 100%;">
-        رفع تطبيق جديد
-      </button>
-    </div>
-  </section>
-
-  <!-- صفحة رفع التطبيق -->
-  <section id="page-upload" class="page">
-    <div class="card">
-      <h2 class="card-title">رفع تطبيق جديد</h2>
-      
-      <form id="uploadForm">
-        <div class="form-group">
-          <label style="display: block; margin-bottom: 8px; color: var(--ios-text-secondary);">
-            اسم التطبيق *
-          </label>
-          <input class="form-input" id="appName" placeholder="أدخل اسم التطبيق" required>
-        </div>
-        
-        <div class="form-group">
-          <label style="display: block; margin-bottom: 8px; color: var(--ios-text-secondary);">
-            الوصف *
-          </label>
-          <textarea class="form-textarea" id="appDescription" rows="3" placeholder="وصف التطبيق..." required></textarea>
-        </div>
-        
-        <div class="form-group">
-          <label style="display: block; margin-bottom: 8px; color: var(--ios-text-secondary);">
-            الفئة *
-          </label>
-          <select class="form-select" id="appCategory" required>
-            <option value="">اختر الفئة</option>
-            <option value="اجتماعي">التواصل الاجتماعي</option>
-            <option value="تعليمي">التعليم</option>
-            <option value="ترفيهي">الترفيه</option>
-            <option value="أدوات">الأدوات</option>
-            <option value="العمل">العمل والإنتاجية</option>
-          </select>
-        </div>
-        
-        <div class="form-group">
-          <label style="display: block; margin-bottom: 8px; color: var(--ios-text-secondary);">
-            صورة التطبيق
-          </label>
-          <div class="image-upload" onclick="document.getElementById('appImage').click()">
-            <div class="image-upload-icon">🖼️</div>
-            <div style="color: var(--ios-blue); font-weight: 600; margin-bottom: 8px;">
-              انقر لرفع صورة
-            </div>
-            <div style="color: var(--ios-text-secondary); font-size: var(--ios-small);">
-              JPG, PNG, GIF - حتى 5MB
-            </div>
-            <input type="file" id="appImage" accept="image/*" style="display: none;" 
-                   onchange="updateImagePreview(this)">
-            <div id="imagePreview" style="margin-top: 12px;"></div>
-          </div>
-        </div>
-        
-        <div class="form-group">
-          <label style="display: block; margin-bottom: 8px; color: var(--ios-text-secondary);">
-            ملف التطبيق *
-          </label>
-          <div class="image-upload" onclick="document.getElementById('appFile').click()">
-            <div class="image-upload-icon">📁</div>
-            <div style="color: var(--ios-blue); font-weight: 600; margin-bottom: 8px;">
-              انقر لرفع الملف
-            </div>
-            <div style="color: var(--ios-text-secondary); font-size: var(--ios-small);">
-              APK, IPA, EXE, ZIP - حتى 100MB
-            </div>
-            <input type="file" id="appFile" style="display: none;" 
-                   onchange="updateFileInfo(this)" required>
-            <div id="fileInfo" style="margin-top: 12px;"></div>
-          </div>
-        </div>
-        
-        <div class="form-group">
-          <label style="display: block; margin-bottom: 8px; color: var(--ios-text-secondary);">
-            أنظمة التشغيل المدعومة *
-          </label>
-          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 20px;">
-            <label style="display: flex; align-items: center; gap: 6px;">
-              <input type="checkbox" id="android" value="android">
-              <span>Android</span>
-            </label>
-            <label style="display: flex; align-items: center; gap: 6px;">
-              <input type="checkbox" id="ios" value="ios">
-              <span>iOS</span>
-            </label>
-            <label style="display: flex; align-items: center; gap: 6px;">
-              <input type="checkbox" id="windows" value="windows">
-              <span>Windows</span>
-            </label>
-          </div>
-        </div>
-        
-        <div style="display: flex; gap: 12px; margin-top: 24px;">
-          <button type="button" class="btn btn-secondary" onclick="clearForm()" style="flex: 1;">
-            مسح النموذج
+  <div class="container">
+    <!-- الصفحة الرئيسية -->
+    <section id="page-home" class="page active">
+      <!-- البطل -->
+      <div class="hero">
+        <h1>مرحباً في متجر A&B الرسمي</h1>
+        <p>تطبيقات أندرويد موثوقة وآمنة، تم اختيارها بعناية لضمان تجربة استخدام استثنائية</p>
+        <div style="display: flex; gap: var(--space-md); justify-content: center; margin-top: var(--space-xl); flex-wrap: wrap;">
+          <button class="btn btn-primary" onclick="navigateTo('explore')">
+            <i class="fas fa-search"></i>
+            استكشف التطبيقات
           </button>
-          <button type="submit" class="btn btn-primary" style="flex: 1;">
-            رفع التطبيق
+          <button class="btn btn-secondary" onclick="navigateTo('faq')">
+            <i class="fas fa-question-circle"></i>
+            الأسئلة الشائعة
           </button>
         </div>
-      </form>
-    </div>
-  </section>
+      </div>
 
-  <!-- صفحة الاستكشاف -->
-  <section id="page-explore" class="page">
-    <div class="card">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-        <h2 class="card-title">جميع التطبيقات</h2>
-        <div style="display: flex; gap: 8px;">
-          <input class="form-input" placeholder="بحث..." id="searchInput" style="width: 200px;">
-          <select class="form-select" id="filterSelect" style="width: 150px;">
-            <option value="">جميع الفئات</option>
-            <option value="اجتماعي">اجتماعي</option>
-            <option value="تعليمي">تعليمي</option>
-            <option value="ترفيهي">ترفيهي</option>
-          </select>
+      <!-- إحصائيات المنصة -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <div class="stat-number" id="totalApps">15</div>
+          <div class="stat-label">تطبيق موثوق</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-download"></i>
+          </div>
+          <div class="stat-number" id="totalDownloads">8.5K</div>
+          <div class="stat-label">تنزيل</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="stat-number" id="totalUsers">1.2K</div>
+          <div class="stat-label">مستخدم نشط</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-star"></i>
+          </div>
+          <div class="stat-number" id="avgRating">4.8</div>
+          <div class="stat-label">تقييم متوسط</div>
         </div>
       </div>
-      <div id="appsList"></div>
-    </div>
-  </section>
 
-  <!-- صفحة تسجيل الدخول -->
-  <section id="page-login" class="page">
-    <div class="card" style="max-width: 400px; margin: 0 auto;">
-      <h2 class="card-title" style="text-align: center;">تسجيل الدخول</h2>
-      
-      <form id="loginForm">
-        <div class="form-group">
-          <input class="form-input" id="username" placeholder="اسم المستخدم" required>
+      <!-- التطبيقات المميزة -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">⭐ التطبيقات المميزة</h2>
+          <button class="btn btn-secondary" onclick="navigateTo('explore')">
+            <i class="fas fa-eye"></i>
+            عرض الكل
+          </button>
         </div>
         
-        <div class="form-group">
-          <input class="form-input" type="password" id="password" placeholder="كلمة المرور" required>
+        <div class="grid grid-cols-3" id="featuredApps">
+          <!-- تطبيق عدسة جوجل -->
+          <div class="app-card" onclick="showAppDetails('google-lens')">
+            <div class="app-header">
+              <div class="app-icon">
+                <i class="fas fa-camera"></i>
+              </div>
+              <div class="app-info">
+                <div class="app-name">عدسة جوجل</div>
+                <div class="app-meta">
+                  <span><i class="fas fa-robot"></i> Android 6+</span>
+                  <span class="app-version">v2.3.5</span>
+                </div>
+              </div>
+            </div>
+            <div class="app-description">
+              تطبيق البحث بالصورة من جوجل، يمكنك البحث عن أي شيء بمجرد تصويره.
+            </div>
+            <div class="app-footer">
+              <div class="app-stats">
+                <div class="app-stat">
+                  <i class="fas fa-star"></i>
+                  <span>4.2</span>
+                </div>
+                <div class="app-stat">
+                  <i class="fas fa-download"></i>
+                  <span>2.5K</span>
+                </div>
+              </div>
+              <button class="btn btn-primary" onclick="event.stopPropagation(); downloadApp('google-lens')">
+                <i class="fas fa-download"></i>
+                تنزيل
+              </button>
+            </div>
+          </div>
+
+          <!-- تطبيق انشوت -->
+          <div class="app-card" onclick="showAppDetails('inshot')">
+            <div class="app-header">
+              <div class="app-icon">
+                <i class="fas fa-video"></i>
+              </div>
+              <div class="app-info">
+                <div class="app-name">انشوت Pro</div>
+                <div class="app-meta">
+                  <span><i class="fas fa-robot"></i> Android 5+</span>
+                  <span class="app-version">v1.8.4</span>
+                </div>
+              </div>
+            </div>
+            <div class="app-description">
+              تطبيق مونتاج فيديو احترافي للهاتف، مع ميزات متقدمة وتأثيرات رائعة.
+            </div>
+            <div class="app-footer">
+              <div class="app-stats">
+                <div class="app-stat">
+                  <i class="fas fa-star"></i>
+                  <span>4.8</span>
+                </div>
+                <div class="app-stat">
+                  <i class="fas fa-download"></i>
+                  <span>4.2K</span>
+                </div>
+              </div>
+              <button class="btn btn-primary" onclick="event.stopPropagation(); downloadApp('inshot')">
+                <i class="fas fa-download"></i>
+                تنزيل
+              </button>
+            </div>
+          </div>
+
+          <!-- متجر هواوي -->
+          <div class="app-card" onclick="showAppDetails('huawei-store')">
+            <div class="app-header">
+              <div class="app-icon">
+                <i class="fas fa-store"></i>
+              </div>
+              <div class="app-info">
+                <div class="app-name">متجر هواوي</div>
+                <div class="app-meta">
+                  <span><i class="fas fa-robot"></i> Android 5+</span>
+                  <span class="app-version">v12.0.8</span>
+                </div>
+              </div>
+            </div>
+            <div class="app-description">
+              المتجر الرسمي لهواوي، يوفر آلاف التطبيقات والألعاب الآمنة والمضمونة.
+            </div>
+            <div class="app-footer">
+              <div class="app-stats">
+                <div class="app-stat">
+                  <i class="fas fa-star"></i>
+                  <span>4.5</span>
+                </div>
+                <div class="app-stat">
+                  <i class="fas fa-download"></i>
+                  <span>5.8K</span>
+                </div>
+              </div>
+              <button class="btn btn-primary" onclick="event.stopPropagation(); downloadApp('huawei-store')">
+                <i class="fas fa-download"></i>
+                تنزيل
+              </button>
+            </div>
+          </div>
         </div>
-        
-        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 16px;">
-          تسجيل الدخول
+      </div>
+
+      <!-- مميزات المنصة -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🚀 مميزات متجر A&B</h2>
+        </div>
+        <div class="grid grid-cols-3">
+          <div class="app-card" style="cursor: default;">
+            <div class="app-icon" style="background: linear-gradient(135deg, var(--success), #00a859); margin-bottom: var(--space-md);">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3 style="font-size: 1.25rem; margin-bottom: var(--space-sm);">فحص أمني كامل</h3>
+            <p style="color: var(--text-secondary); font-size: 0.95rem;">
+              جميع التطبيقات تخضع لفحص بواسطة 3 برامج مكافحة فيروسات مختلفة.
+            </p>
+          </div>
+          
+          <div class="app-card" style="cursor: default;">
+            <div class="app-icon" style="background: linear-gradient(135deg, var(--primary), var(--primary-dark)); margin-bottom: var(--space-md);">
+              <i class="fas fa-bolt"></i>
+            </div>
+            <h3 style="font-size: 1.25rem; margin-bottom: var(--space-sm);">تنزيل فوري</h3>
+            <p style="color: var(--text-secondary); font-size: 0.95rem;">
+              سرعة تنزيل عالية بدون انتظار، مع استئناف التنزيل في حال انقطاع الإنترنت.
+            </p>
+          </div>
+          
+          <div class="app-card" style="cursor: default;">
+            <div class="app-icon" style="background: linear-gradient(135deg, var(--accent), #009675); margin-bottom: var(--space-md);">
+              <i class="fas fa-headset"></i>
+            </div>
+            <h3 style="font-size: 1.25rem; margin-bottom: var(--space-sm);">دعم فني 24/7</h3>
+            <p style="color: var(--text-secondary); font-size: 0.95rem;">
+              فريق دعم فني متاح على مدار الساعة للإجابة على استفساراتكم وحل المشاكل.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- صفحة تفاصيل التطبيق -->
+    <section id="page-app-details" class="page">
+      <div class="app-details-header">
+        <button class="btn btn-secondary" onclick="navigateTo('explore')" style="margin-bottom: var(--space-xl);">
+          <i class="fas fa-arrow-right"></i>
+          العودة للتطبيقات
         </button>
-      </form>
-      
-      <div style="text-align: center; margin-top: 20px; color: var(--ios-text-secondary);">
-        <p>ليس لديك حساب؟ سيتم إنشاء حساب تلقائياً عند أول تسجيل دخول</p>
-        <p style="font-size: var(--ios-small); margin-top: 12px;">
-          جرب: admin / admin123
-        </p>
+        
+        <div class="app-details-main">
+          <div class="app-details-icon" id="appDetailsIcon">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          
+          <div class="app-details-info">
+            <h1 class="app-details-title" id="appDetailsTitle">اسم التطبيق</h1>
+            <p class="app-details-developer" id="appDetailsDeveloper">المطور: شركة A&B</p>
+            
+            <div class="app-details-meta">
+              <div class="meta-item">
+                <i class="fas fa-download"></i>
+                <div>
+                  <div class="meta-label">التنزيلات</div>
+                  <div class="meta-value" id="appDetailsDownloads">0</div>
+                </div>
+              </div>
+              
+              <div class="meta-item">
+                <i class="fas fa-star"></i>
+                <div>
+                  <div class="meta-label">التقييم</div>
+                  <div class="meta-value" id="appDetailsRating">0.0</div>
+                </div>
+              </div>
+              
+              <div class="meta-item">
+                <i class="fas fa-expand-alt"></i>
+                <div>
+                  <div class="meta-label">الحجم</div>
+                  <div class="meta-value" id="appDetailsSize">0 MB</div>
+                </div>
+              </div>
+              
+              <div class="meta-item">
+                <i class="fas fa-robot"></i>
+                <div>
+                  <div class="meta-label">الإصدار</div>
+                  <div class="meta-value" id="appDetailsVersion">1.0</div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="app-details-actions">
+              <button class="btn btn-primary" id="appDetailsDownloadBtn">
+                <i class="fas fa-download"></i>
+                تنزيل التطبيق
+              </button>
+              <button class="btn btn-secondary">
+                <i class="fas fa-share"></i>
+                مشاركة
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+      
+      <div class="app-details-content">
+        <div>
+          <div class="card">
+            <h3 class="card-title" style="font-size: 1.5rem;">📝 الوصف</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: var(--space-lg);" id="appDetailsDescription">
+              جاري تحميل وصف التطبيق...
+            </p>
+            
+            <h4 style="font-size: 1.25rem; margin-bottom: var(--space-md); color: var(--text-primary);">✨ المميزات الرئيسية</h4>
+            <ul class="features-list" id="appDetailsFeatures">
+              <!-- سيتم ملؤها بواسطة JavaScript -->
+            </ul>
+          </div>
+          
+          <div class="card" style="margin-top: var(--space-xl);">
+            <h3 class="card-title" style="font-size: 1.5rem;">🖼️ صور من التطبيق</h3>
+            <div class="app-screenshots" id="appDetailsScreenshots">
+              <!-- سيتم ملؤها بواسطة JavaScript -->
+            </div>
+          </div>
+        </div>
+        
+        <div>
+          <div class="card">
+            <h3 class="card-title" style="font-size: 1.5rem;">📋 معلومات التقنية</h3>
+            <div style="margin-top: var(--space-lg);">
+              <div style="display: flex; justify-content: space-between; padding: var(--space-md) 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                <span style="color: var(--text-muted);">اسم الحزمة</span>
+                <span style="font-weight: 600;" id="appDetailsPackageName">com.example.app</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: var(--space-md) 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                <span style="color: var(--text-muted);">تاريخ النشر</span>
+                <span style="font-weight: 600;" id="appDetailsReleaseDate">2024-01-01</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: var(--space-md) 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                <span style="color: var(--text-muted);">نظام التشغيل</span>
+                <span style="font-weight: 600;" id="appDetailsOS">Android</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: var(--space-md) 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                <span style="color: var(--text-muted);">الترخيص</span>
+                <span style="font-weight: 600; color: var(--success);">مجاني</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: var(--space-md) 0;">
+                <span style="color: var(--text-muted);">الحالة</span>
+                <span style="font-weight: 600; color: var(--success);">✅ مفعّل بالكامل</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="card" style="margin-top: var(--space-xl);">
+            <h3 class="card-title" style="font-size: 1.5rem;">⚠️ معلومات هامة</h3>
+            <p style="color: var(--text-secondary); margin-top: var(--space-md); line-height: 1.7;">
+              • هذا التطبيق تم فحصه واختباره للتأكد من خلوه من الفيروسات
+              <br>• التطبيق يعمل على الأجهزة المذكورة في متطلبات النظام
+              <br>• للاستفسارات والدعم الفني: alpraa37@gmail.com
+              <br>• هاتف الدعم: +201055891020
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- صفحة استكشاف التطبيقات -->
+    <section id="page-explore" class="page">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🔍 جميع التطبيقات</h2>
+          <div style="display: flex; gap: var(--space-md);">
+            <input type="text" class="btn btn-secondary" placeholder="ابحث عن تطبيق..." id="searchInput" 
+                   style="background: var(--bg-surface); border: 1px solid rgba(255, 255, 255, 0.1); color: var(--text-primary); min-width: 250px;">
+            <select class="btn btn-secondary" id="categoryFilter"
+                   style="background: var(--bg-surface); border: 1px solid rgba(255, 255, 255, 0.1); color: var(--text-primary);">
+              <option value="">جميع الفئات</option>
+              <option value="أدوات">أدوات</option>
+              <option value="ترفيه">ترفيه</option>
+              <option value="تعليم">تعليم</option>
+              <option value="أمن">أمن</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-3" id="appsGrid">
+          <!-- سيتم ملؤها بواسطة JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- صفحة الأسئلة الشائعة -->
+    <section id="page-faq" class="page">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">❓ الأسئلة الشائعة</h2>
+        </div>
+        
+        <div class="faq-section">
+          <div class="faq-item" onclick="toggleFAQ(1)">
+            <div class="faq-question">
+              <h3>
+                <span class="faq-icon">1</span>
+                لماذا لا يمكنني رفع التطبيقات الخاصة بي؟
+              </h3>
+              <span class="faq-arrow"><i class="fas fa-chevron-down"></i></span>
+            </div>
+            <div class="faq-answer">
+              <p><strong>🚫 سياسة التحكم في الجودة:</strong></p>
+              <p>في متجر A&B، نتبنى سياسة صارمة للتحكم في جودة التطبيقات وذلك للأسباب التالية:</p>
+              <p>1. <strong>حماية المستخدمين من الفيروسات:</strong> الكثير من التطبيقات تحتوي على برمجيات خبيثة وفيروسات قد تضر بجهازك وتسرق بياناتك الشخصية.</p>
+              <p>2. <strong>ضمان المصداقية:</strong> نريد التأكد من أن جميع التطبيقات تعمل كما هو معلن عنها بدون أي خداع أو احتيال.</p>
+              <p>3. <strong>الحفاظ على خصوصية البيانات:</strong> بعض التطبيقات تجمع بيانات المستخدمين بدون علمهم أو موافقتهم.</p>
+              <p><strong>📧 للتواصل لإضافة تطبيق:</strong><br>
+              يمكنك التواصل معنا عبر البريد الإلكتروني: <strong>alpraa37@gmail.com</strong><br>
+              وسنقوم بمراجعته وإضافته إذا استوفى معايير الجودة والأمان لدينا.</p>
+            </div>
+          </div>
+          
+          <div class="faq-item" onclick="toggleFAQ(2)">
+            <div class="faq-question">
+              <h3>
+                <span class="faq-icon">2</span>
+                كيف أتأكد من أمان التطبيقات؟
+              </h3>
+              <span class="faq-arrow"><i class="fas fa-chevron-down"></i></span>
+            </div>
+            <div class="faq-answer">
+              <p>جميع التطبيقات في متجر A&B تخضع لفحص أمني شامل يشمل:</p>
+              <p>✅ فحص بواسطة 3 برامج مكافحة فيروسات مختلفة<br>
+              ✅ تحليل الأذونات والصلاحيات المطلوبة<br>
+              ✅ مراجعة سياسة الخصوصية<br>
+              ✅ اختبار الأداء والاستقرار<br>
+              ✅ التحقق من حقوق الملكية الفكرية</p>
+              <p>يمكنك التعرف على التطبيقات الآمنة من خلال علامة "✅ مفعّل بالكامل" في صفحة التفاصيل.</p>
+            </div>
+          </div>
+          
+          <div class="faq-item" onclick="toggleFAQ(3)">
+            <div class="faq-question">
+              <h3>
+                <span class="faq-icon">3</span>
+                هل التطبيقات مجانية حقاً؟
+              </h3>
+              <span class="faq-arrow"><i class="fas fa-chevron-down"></i></span>
+            </div>
+            <div class="faq-answer">
+              <p>نعم، جميع التطبيقات في متجر A&B مجانية 100% ولا تحتوي على:</p>
+              <p>❌ إعلانات مزعجة<br>
+              ❌ مشتريات داخلية مخفية<br>
+              ❌ برمجيات تجسس<br>
+              ❌ قيود غير ضرورية</p>
+              <p>نحن نؤمن بأن التطبيقات المفيدة يجب أن تكون متاحة للجميع دون تكلفة.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- صفحة اتصل بنا -->
+    <section id="page-contact" class="page">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📞 اتصل بنا</h2>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2xl);">
+          <div>
+            <h3 style="font-size: 1.5rem; margin-bottom: var(--space-xl); color: var(--text-primary);">معلومات التواصل</h3>
+            <div style="background: var(--bg-surface); padding: var(--space-xl); border-radius: var(--radius-lg);">
+              <div style="display: flex; align-items: center; gap: var(--space-md); margin-bottom: var(--space-lg);">
+                <div style="background: var(--primary); width: 48px; height: 48px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: white;">
+                  <i class="fas fa-phone"></i>
+                </div>
+                <div>
+                  <div style="color: var(--text-muted); font-size: 0.9rem;">الهاتف</div>
+                  <div style="font-weight: 700; font-size: 1.1rem;">+201055891020</div>
+                </div>
+              </div>
+              
+              <div style="display: flex; align-items: center; gap: var(--space-md); margin-bottom: var(--space-lg);">
+                <div style="background: var(--accent); width: 48px; height: 48px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: white;">
+                  <i class="fas fa-envelope"></i>
+                </div>
+                <div>
+                  <div style="color: var(--text-muted); font-size: 0.9rem;">البريد الإلكتروني</div>
+                  <div style="font-weight: 700; font-size: 1.1rem;">alpraa37@gmail.com</div>
+                </div>
+              </div>
+              
+              <div style="display: flex; align-items: center; gap: var(--space-md);">
+                <div style="background: var(--secondary); width: 48px; height: 48px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: white;">
+                  <i class="fas fa-clock"></i>
+                </div>
+                <div>
+                  <div style="color: var(--text-muted); font-size: 0.9rem;">ساعات العمل</div>
+                  <div style="font-weight: 700; font-size: 1.1rem;">24/7 دعم فني</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div>
+            <h3 style="font-size: 1.5rem; margin-bottom: var(--space-xl); color: var(--text-primary);">إرسال رسالة</h3>
+            <div style="background: var(--bg-surface); padding: var(--space-xl); border-radius: var(--radius-lg);">
+              <input type="text" placeholder="اسمك" style="width: 100%; padding: var(--space-md); background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius-md); color: var(--text-primary); margin-bottom: var(--space-md);">
+              <input type="email" placeholder="بريدك الإلكتروني" style="width: 100%; padding: var(--space-md); background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius-md); color: var(--text-primary); margin-bottom: var(--space-md);">
+              <textarea placeholder="رسالتك" rows="5" style="width: 100%; padding: var(--space-md); background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius-md); color: var(--text-primary); margin-bottom: var(--space-md);"></textarea>
+              <button class="btn btn-primary" style="width: 100%;">
+                <i class="fas fa-paper-plane"></i>
+                إرسال الرسالة
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
 </main>
 
-<!-- شريط التبويب السفلي -->
-<nav class="tab-bar">
-  <a href="#" class="tab-item active" onclick="navigateTo('home')">
-    <div class="tab-icon">🏠</div>
-    <span>الرئيسية</span>
-  </a>
-  <a href="#" class="tab-item" onclick="navigateTo('explore')">
-    <div class="tab-icon">🔍</div>
-    <span>استكشاف</span>
-  </a>
-  <a href="#" class="tab-item" onclick="navigateTo('upload')">
-    <div class="tab-icon">📤</div>
-    <span>رفع</span>
-  </a>
-  <a href="#" class="tab-item" onclick="navigateTo('profile')">
-    <div class="tab-icon">👤</div>
-    <span>حسابي</span>
-  </a>
-</nav>
+<!-- الفوتر -->
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>متجر A&B الرسمي</h3>
+        <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: var(--space-lg);">
+          وجهتك الأولى لتطبيقات أندرويد موثوقة وآمنة. نقدم أفضل التطبيقات بعد فحص دقيق.
+        </p>
+        <div style="display: flex; gap: var(--space-md);">
+          <button class="btn btn-icon btn-secondary">
+            <i class="fab fa-android"></i>
+          </button>
+          <button class="btn btn-icon btn-secondary">
+            <i class="fab fa-whatsapp"></i>
+          </button>
+          <button class="btn btn-icon btn-secondary">
+            <i class="fab fa-telegram"></i>
+          </button>
+        </div>
+      </div>
+      
+      <div class="footer-section">
+        <h3>روابط سريعة</h3>
+        <ul class="footer-links">
+          <li><a href="#" onclick="navigateTo('home')"><i class="fas fa-home"></i> الرئيسية</a></li>
+          <li><a href="#" onclick="navigateTo('explore')"><i class="fas fa-search"></i> استكشاف التطبيقات</a></li>
+          <li><a href="#" onclick="navigateTo('faq')"><i class="fas fa-question-circle"></i> الأسئلة الشائعة</a></li>
+          <li><a href="#" onclick="navigateTo('contact')"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>التطبيقات</h3>
+        <ul class="footer-links">
+          <li><a href="#" onclick="showAppDetails('google-lens')"><i class="fas fa-camera"></i> عدسة جوجل</a></li>
+          <li><a href="#" onclick="showAppDetails('inshot')"><i class="fas fa-video"></i> انشوت Pro</a></li>
+          <li><a href="#" onclick="showAppDetails('huawei-store')"><i class="fas fa-store"></i> متجر هواوي</a></li>
+          <li><a href="#" onclick="navigateTo('explore')"><i class="fas fa-th-list"></i> جميع التطبيقات</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>معلومات</h3>
+        <ul class="footer-links">
+          <li><a href="#"><i class="fas fa-shield-alt"></i> سياسة الخصوصية</a></li>
+          <li><a href="#"><i class="fas fa-file-contract"></i> شروط الاستخدام</a></li>
+          <li><a href="#"><i class="fas fa-info-circle"></i> عن الشركة</a></li>
+          <li><a href="#"><i class="fas fa-download"></i> سياسة التنزيل</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      © 2024 A&B - متجر التطبيقات الرسمي. جميع الحقوق محفوظة لشركة أنس وبراء العربية لتطوير التكنولوجيا.
+    </div>
+  </div>
+</footer>
 
 <script>
-// ============ التهيئة ============
-let db = null;
-let currentUser = null;
+// ====== بيانات التطبيقات ======
+const appsData = {
+  'google-lens': {
+    id: 'google-lens',
+    name: 'عدسة جوجل',
+    packageName: 'com.google.ar.lens',
+    developer: 'Google LLC',
+    version: '2.3.5',
+    size: '48.7 MB',
+    downloads: '2580',
+    rating: '4.2',
+    minAndroid: 'Android 6.0',
+    description: 'تطبيق البحث بالصورة من جوجل يسمح لك بالبحث عن أي شيء بمجرد تصويره. يمكنك التعرف على النباتات، الحيوانات، المنتجات، الأماكن، وغيرها الكثير.',
+    features: [
+      'البحث عن أي شيء باستخدام الكاميرا',
+      'التعرف على النباتات والحيوانات',
+      'ترجمة النصوص في الوقت الحقيقي',
+      'نسخ النصوص من الصور',
+      'التعرف على المنتجات والأماكن',
+      'واجهة عربية كاملة',
+      'يدعم البحث الصوتي'
+    ],
+    screenshots: [
+      'https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w-800&q=80',
+      'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+    ],
+    icon: '<i class="fas fa-camera"></i>',
+    releaseDate: '2023-11-15',
+    category: 'أدوات'
+  },
+  
+  'inshot': {
+    id: 'inshot',
+    name: 'انشوت Pro',
+    packageName: 'com.camerasideas.inshot',
+    developer: 'InShot Video Editor',
+    version: '1.8.4',
+    size: '85.2 MB',
+    downloads: '4250',
+    rating: '4.8',
+    minAndroid: 'Android 5.0',
+    description: 'تطبيق مونتاج فيديو احترافي للهاتف، يحتوي على جميع الأدوات التي تحتاجها لإنشاء فيديوهات رائعة بجودة عالية.',
+    features: [
+      'قص وتقطيع الفيديوهات بسهولة',
+      'إضافة مؤثرات صوتية وموسيقى',
+      'مكتبة كبيرة من الملصقات والملصقات',
+      'ميزات تحرير النصوص المتقدمة',
+      'إضافة انتقالات بين المشاهد',
+      'تحسين جودة الفيديو',
+      'دعم الفيديوهات عالية الدقة'
+    ],
+    screenshots: [
+      'https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+    ],
+    icon: '<i class="fas fa-video"></i>',
+    releaseDate: '2023-12-01',
+    category: 'ترفيه'
+  },
+  
+  'huawei-store': {
+    id: 'huawei-store',
+    name: 'متجر هواوي',
+    packageName: 'com.huawei.appmarket',
+    developer: 'Huawei Technologies',
+    version: '12.0.8',
+    size: '42.3 MB',
+    downloads: '5820',
+    rating: '4.5',
+    minAndroid: 'Android 5.0',
+    description: 'المتجر الرسمي لهواوي يوفر آلاف التطبيقات والألعاب الآمنة والمضمونة. يدعم جميع أجهزة هواوي وأندرويد.',
+    features: [
+      'آلاف التطبيقات والألعاب المجانية',
+      'تحديثات تلقائية للتطبيقات',
+      'فئة خاصة للتطبيقات العربية',
+      'نظام تقييم وتوصيات ذكي',
+      'مدفوعات آمنة عبر Huawei Pay',
+      'دعم العملاء على مدار الساعة',
+      'تطبيقات معتمدة وآمنة'
+    ],
+    screenshots: [
+      'https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+    ],
+    icon: '<i class="fas fa-store"></i>',
+    releaseDate: '2024-01-10',
+    category: 'أدوات'
+  }
+};
 
+// ====== التهيئة ======
 document.addEventListener('DOMContentLoaded', function() {
-  initApp();
+  loadCurrentUser();
+  setupEventListeners();
+  loadAllApps();
 });
 
-async function initApp() {
-  // تحديث الوقت
-  updateTime();
-  setInterval(updateTime, 60000);
-  
-  // تهيئة قاعدة البيانات
-  await initDatabase();
-  
-  // تحميل البيانات
-  loadStats();
-  loadLatestApps();
-  loadAllApps();
-  
-  // تحميل المستخدم الحالي
-  loadCurrentUser();
-  
-  // إعداد المستمعين للأحداث
-  setupEventListeners();
-}
-
-function updateTime() {
-  const now = new Date();
-  const timeString = now.toLocaleTimeString('ar-EG', { 
-    hour: '2-digit', 
-    minute: '2-digit'
-  });
-  document.getElementById('currentTime').textContent = timeString;
-}
-
-// ============ قاعدة البيانات ============
-function initDatabase() {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open('AppsPlatformDB', 3);
-    
-    request.onupgradeneeded = function(e) {
-      const db = e.target.result;
-      
-      // مخزن التطبيقات
-      if (!db.objectStoreNames.contains('apps')) {
-        const store = db.createObjectStore('apps', { keyPath: 'id', autoIncrement: true });
-        store.createIndex('name', 'name', { unique: false });
-        store.createIndex('category', 'category', { unique: false });
-        store.createIndex('date', 'createdAt', { unique: false });
-      }
-      
-      // مخزن المستخدمين
-      if (!db.objectStoreNames.contains('users')) {
-        const store = db.createObjectStore('users', { keyPath: 'id', autoIncrement: true });
-        store.createIndex('username', 'username', { unique: true });
-        store.createIndex('email', 'email', { unique: true });
-      }
-      
-      // مخزن التنزيلات
-      if (!db.objectStoreNames.contains('downloads')) {
-        const store = db.createObjectStore('downloads', { keyPath: 'id', autoIncrement: true });
-        store.createIndex('appId', 'appId', { unique: false });
-        store.createIndex('userId', 'userId', { unique: false });
-      }
-    };
-    
-    request.onsuccess = function(e) {
-      db = e.target.result;
-      console.log('تم فتح قاعدة البيانات بنجاح');
-      
-      // تهيئة بيانات أولية
-      initDefaultData();
-      resolve(db);
-    };
-    
-    request.onerror = function(e) {
-      console.error('خطأ في فتح قاعدة البيانات:', e.target.error);
-      showAlert('تعذر فتح قاعدة البيانات المحلية', 'error');
-      reject(e.target.error);
-    };
-  });
-}
-
-function initDefaultData() {
-  // إضافة مستخدم افتراضي إذا لم يكن موجود
-  const transaction = db.transaction(['users'], 'readwrite');
-  const store = transaction.objectStore('users');
-  
-  store.count().onsuccess = function(e) {
-    if (e.target.result === 0) {
-      const defaultUser = {
-        username: 'admin',
-        password: 'admin123',
-        email: 'admin@example.com',
-        name: 'مدير النظام',
-        role: 'admin',
-        createdAt: new Date().toISOString(),
-        lastLogin: new Date().toISOString()
-      };
-      
-      store.add(defaultUser).onsuccess = function() {
-        console.log('تم إضافة المستخدم الافتراضي');
-      };
-    }
-  };
-}
-
-// ============ التنقل ============
+// ====== التنقل ======
 function navigateTo(page) {
   // إخفاء جميع الصفحات
   document.querySelectorAll('.page').forEach(pageEl => {
     pageEl.classList.remove('active');
   });
   
-  // تحديث التبويبات
-  document.querySelectorAll('.tab-item').forEach(tab => {
-    tab.classList.remove('active');
+  // إخفاء القائمة على الموبايل
+  document.getElementById('navLinks').classList.remove('active');
+  document.querySelector('.menu-toggle i').className = 'fas fa-bars';
+  
+  // تحديث الروابط النشطة
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.classList.remove('active');
   });
   
-  // عرض الصفحة المطلوبة
+  // إظهار الصفحة المطلوبة
   const targetPage = document.getElementById(`page-${page}`);
   if (targetPage) {
     targetPage.classList.add('active');
     
-    // تحديث التبويب النشط
-    const tabIndex = ['home', 'explore', 'upload', 'profile'].indexOf(page);
-    if (tabIndex >= 0) {
-      document.querySelectorAll('.tab-item')[tabIndex].classList.add('active');
-    }
-    
-    // تحميل بيانات الصفحة
-    switch(page) {
-      case 'home':
-        loadStats();
-        loadLatestApps();
-        break;
-      case 'explore':
-        loadAllApps();
-        break;
-      case 'upload':
-        clearForm();
-        break;
-    }
+    // تحديث الرابط النشط
+    const activeLink = Array.from(document.querySelectorAll('.nav-link')).find(link => 
+      link.getAttribute('onclick')?.includes(`navigateTo('${page}')`)
+    );
+    if (activeLink) activeLink.classList.add('active');
   }
 }
 
-// ============ الإحصائيات ============
-function loadStats() {
-  if (!db) return;
+function toggleMenu() {
+  const navLinks = document.getElementById('navLinks');
+  navLinks.classList.toggle('active');
   
-  const transaction = db.transaction(['apps', 'downloads'], 'readonly');
-  const appsStore = transaction.objectStore('apps');
-  const downloadsStore = transaction.objectStore('downloads');
-  
-  // عدد التطبيقات
-  appsStore.count().onsuccess = function(e) {
-    document.getElementById('totalApps').textContent = e.target.result;
-  };
-  
-  // عدد التنزيلات
-  downloadsStore.count().onsuccess = function(e) {
-    document.getElementById('totalDownloads').textContent = e.target.result;
-  };
+  const menuIcon = document.querySelector('.menu-toggle i');
+  if (navLinks.classList.contains('active')) {
+    menuIcon.className = 'fas fa-times';
+  } else {
+    menuIcon.className = 'fas fa-bars';
+  }
 }
 
-// ============ التطبيقات ============
-function loadLatestApps() {
-  if (!db) return;
+// ====== عرض تفاصيل التطبيق ======
+function showAppDetails(appId) {
+  const app = appsData[appId];
+  if (!app) return;
   
-  const transaction = db.transaction(['apps'], 'readonly');
-  const store = transaction.objectStore('apps');
-  const index = store.index('date');
-  const request = index.openCursor(null, 'prev');
+  // تحديث بيانات التطبيق
+  document.getElementById('appDetailsTitle').textContent = app.name;
+  document.getElementById('appDetailsDeveloper').textContent = `المطور: ${app.developer}`;
+  document.getElementById('appDetailsDownloads').textContent = app.downloads;
+  document.getElementById('appDetailsRating').textContent = app.rating;
+  document.getElementById('appDetailsSize').textContent = app.size;
+  document.getElementById('appDetailsVersion').textContent = `v${app.version}`;
+  document.getElementById('appDetailsDescription').textContent = app.description;
+  document.getElementById('appDetailsPackageName').textContent = app.packageName;
+  document.getElementById('appDetailsReleaseDate').textContent = app.releaseDate;
+  document.getElementById('appDetailsOS').textContent = app.minAndroid;
   
-  const apps = [];
-  request.onsuccess = function(e) {
-    const cursor = e.target.result;
-    if (cursor && apps.length < 3) {
-      apps.push(cursor.value);
-      cursor.continue();
-    } else {
-      displayLatestApps(apps);
-    }
-  };
+  // تحديث الأيقونة
+  document.getElementById('appDetailsIcon').innerHTML = app.icon;
+  
+  // تحديث زر التنزيل
+  document.getElementById('appDetailsDownloadBtn').setAttribute('onclick', `downloadApp('${appId}')`);
+  
+  // تحديث المميزات
+  const featuresList = document.getElementById('appDetailsFeatures');
+  featuresList.innerHTML = app.features.map(feature => `
+    <li>
+      <div class="feature-icon">
+        <i class="fas fa-check"></i>
+      </div>
+      <span>${feature}</span>
+    </li>
+  `).join('');
+  
+  // تحديث الصور
+  const screenshotsContainer = document.getElementById('appDetailsScreenshots');
+  screenshotsContainer.innerHTML = app.screenshots.map((screenshot, index) => `
+    <div class="screenshot">
+      <img src="${screenshot}" alt="صورة ${index + 1} من ${app.name}" loading="lazy">
+    </div>
+  `).join('');
+  
+  // الانتقال لصفحة التفاصيل
+  navigateTo('app-details');
 }
 
-function displayLatestApps(apps) {
-  const container = document.getElementById('latestApps');
+// ====== تحميل جميع التطبيقات ======
+function loadAllApps() {
+  const container = document.getElementById('appsGrid');
   if (!container) return;
   
-  if (apps.length === 0) {
-    container.innerHTML = `
-      <div style="text-align: center; padding: 40px 20px; color: var(--ios-text-secondary);">
-        <div style="font-size: 40px; margin-bottom: 12px;">📱</div>
-        <p>لا توجد تطبيقات بعد</p>
-        <button class="btn btn-primary" onclick="navigateTo('upload')" style="margin-top: 16px;">
-          كن أول من يرفع تطبيق
+  container.innerHTML = Object.values(appsData).map(app => `
+    <div class="app-card" onclick="showAppDetails('${app.id}')">
+      <div class="app-header">
+        <div class="app-icon">
+          ${app.icon}
+        </div>
+        <div class="app-info">
+          <div class="app-name">${app.name}</div>
+          <div class="app-meta">
+            <span><i class="fas fa-robot"></i> ${app.minAndroid}</span>
+            <span class="app-version">v${app.version}</span>
+          </div>
+        </div>
+      </div>
+      <div class="app-description">
+        ${app.description.substring(0, 100)}...
+      </div>
+      <div class="app-footer">
+        <div class="app-stats">
+          <div class="app-stat">
+            <i class="fas fa-star"></i>
+            <span>${app.rating}</span>
+          </div>
+          <div class="app-stat">
+            <i class="fas fa-download"></i>
+            <span>${app.downloads}</span>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="event.stopPropagation(); downloadApp('${app.id}')">
+          <i class="fas fa-download"></i>
+          تنزيل
         </button>
       </div>
-    `;
-    return;
-  }
-  
-  container.innerHTML = apps.map(app => `
-    <div class="app-card">
-      <div style="display: flex; align-items: center; gap: 12px;">
-        <div class="app-image">📱</div>
-        <div style="flex: 1;">
-          <div style="font-weight: 600; margin-bottom: 4px;">${escapeHtml(app.name)}</div>
-          <div style="color: var(--ios-text-secondary); font-size: var(--ios-small);">
-            ${escapeHtml(app.category)} • ${formatDate(app.createdAt)}
-          </div>
-          <div style="margin-top: 8px;">
-            <button class="btn btn-secondary" onclick="downloadApp(${app.id})" style="padding: 6px 12px; font-size: var(--ios-small);">
-              تنزيل
-            </button>
-          </div>
-        </div>
-      </div>
     </div>
   `).join('');
 }
 
-function loadAllApps() {
-  if (!db) return;
+// ====== البحث والتصفية ======
+function setupEventListeners() {
+  // البحث
+  document.getElementById('searchInput')?.addEventListener('input', function(e) {
+    filterApps(e.target.value, document.getElementById('categoryFilter').value);
+  });
   
-  const transaction = db.transaction(['apps'], 'readonly');
-  const store = transaction.objectStore('apps');
-  const request = store.getAll();
+  // التصفية بالفئة
+  document.getElementById('categoryFilter')?.addEventListener('change', function(e) {
+    filterApps(document.getElementById('searchInput').value, e.target.value);
+  });
   
-  request.onsuccess = function(e) {
-    displayAllApps(e.target.result);
-  };
+  // تغيير حجم النافذة
+  window.addEventListener('resize', function() {
+    if (window.innerWidth > 768) {
+      document.getElementById('navLinks').classList.remove('active');
+      document.querySelector('.menu-toggle i').className = 'fas fa-bars';
+    }
+  });
 }
 
-function displayAllApps(apps) {
-  const container = document.getElementById('appsList');
+function filterApps(searchTerm = '', category = '') {
+  const container = document.getElementById('appsGrid');
   if (!container) return;
   
-  const searchTerm = document.getElementById('searchInput').value.toLowerCase();
-  const filterCategory = document.getElementById('filterSelect').value;
-  
-  let filteredApps = apps;
-  
-  if (searchTerm) {
-    filteredApps = filteredApps.filter(app => 
-      app.name.toLowerCase().includes(searchTerm) || 
-      app.description?.toLowerCase().includes(searchTerm)
-    );
-  }
-  
-  if (filterCategory) {
-    filteredApps = filteredApps.filter(app => app.category === filterCategory);
-  }
-  
-  if (filteredApps.length === 0) {
-    container.innerHTML = `
-      <div style="text-align: center; padding: 40px 20px; color: var(--ios-text-secondary);">
-        <div style="font-size: 40px; margin-bottom: 12px;">🔍</div>
-        <p>لا توجد تطبيقات تطابق بحثك</p>
-      </div>
-    `;
-    return;
-  }
+  const filteredApps = Object.values(appsData).filter(app => {
+    const matchesSearch = !searchTerm || 
+      app.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      app.description.toLowerCase().includes(searchTerm.toLowerCase());
+    
+    const matchesCategory = !category || app.category === category;
+    
+    return matchesSearch && matchesCategory;
+  });
   
   container.innerHTML = filteredApps.map(app => `
-    <div class="app-card">
-      <div style="display: flex; align-items: center; gap: 12px;">
-        <div class="app-image">📱</div>
-        <div style="flex: 1;">
-          <div style="font-weight: 600; margin-bottom: 4px;">${escapeHtml(app.name)}</div>
-          <div style="color: var(--ios-text-secondary); font-size: var(--ios-small); margin-bottom: 8px;">
-            ${escapeHtml(app.description?.substring(0, 100) || '')}...
-          </div>
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <div style="color: var(--ios-text-tertiary); font-size: var(--ios-caption);">
-              ${escapeHtml(app.category)} • ${formatDate(app.createdAt)}
-            </div>
-            <button class="btn btn-secondary" onclick="downloadApp(${app.id})" style="padding: 6px 12px; font-size: var(--ios-small);">
-              تنزيل
-            </button>
+    <div class="app-card" onclick="showAppDetails('${app.id}')">
+      <div class="app-header">
+        <div class="app-icon">
+          ${app.icon}
+        </div>
+        <div class="app-info">
+          <div class="app-name">${app.name}</div>
+          <div class="app-meta">
+            <span><i class="fas fa-robot"></i> ${app.minAndroid}</span>
+            <span class="app-version">v${app.version}</span>
           </div>
         </div>
+      </div>
+      <div class="app-description">
+        ${app.description.substring(0, 100)}...
+      </div>
+      <div class="app-footer">
+        <div class="app-stats">
+          <div class="app-stat">
+            <i class="fas fa-star"></i>
+            <span>${app.rating}</span>
+          </div>
+          <div class="app-stat">
+            <i class="fas fa-download"></i>
+            <span>${app.downloads}</span>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="event.stopPropagation(); downloadApp('${app.id}')">
+          <i class="fas fa-download"></i>
+          تنزيل
+        </button>
       </div>
     </div>
   `).join('');
 }
 
-// ============ تسجيل الدخول ============
-function setupEventListeners() {
-  // تسجيل الدخول
-  document.getElementById('loginForm')?.addEventListener('submit', function(e) {
-    e.preventDefault();
-    login();
-  });
+// ====== تنزيل التطبيقات ======
+function downloadApp(appId) {
+  const app = appsData[appId];
+  if (!app) return;
   
-  // رفع التطبيق
-  document.getElementById('uploadForm')?.addEventListener('submit', function(e) {
-    e.preventDefault();
-    uploadApp();
-  });
+  // محاكاة عملية التنزيل
+  showMessage(`جاري تحميل ${app.name}...`, 'info');
   
-  // البحث
-  document.getElementById('searchInput')?.addEventListener('input', loadAllApps);
-  document.getElementById('filterSelect')?.addEventListener('change', loadAllApps);
+  setTimeout(() => {
+    showMessage(`تم تحميل ${app.name} بنجاح!`, 'success');
+    
+    // زيادة عداد التنزيلات
+    app.downloads = (parseInt(app.downloads) + 1).toString();
+    document.getElementById('appDetailsDownloads').textContent = app.downloads;
+    
+    // تحديث الإحصائيات
+    updateStats();
+  }, 2000);
 }
 
+// ====== إدارة المستخدمين ======
+let currentUser = null;
+
 function loadCurrentUser() {
-  const userData = localStorage.getItem('currentUser');
+  const userData = localStorage.getItem('aandbUser');
   if (userData) {
     try {
       currentUser = JSON.parse(userData);
-      updateAuthUI();
+      updateUserUI();
     } catch (e) {
       console.error('خطأ في تحميل بيانات المستخدم:', e);
     }
   }
 }
 
-function updateAuthUI() {
-  const authButtons = document.getElementById('authButtons');
-  if (!authButtons) return;
-  
-  if (currentUser) {
-    authButtons.innerHTML = `
-      <div style="display: flex; align-items: center; gap: 12px;">
-        <div style="font-weight: 600;">${escapeHtml(currentUser.name)}</div>
-        <button class="btn btn-secondary" onclick="logout()">تسجيل الخروج</button>
-      </div>
-    `;
-  } else {
-    authButtons.innerHTML = `
-      <button class="btn btn-secondary" onclick="navigateTo('login')">تسجيل الدخول</button>
-    `;
+function updateUserUI() {
+  const userAvatar = document.getElementById('userAvatar');
+  if (userAvatar && currentUser) {
+    const initials = currentUser.fullName ? 
+      currentUser.fullName.split(' ').map(n => n[0]).join('') : 
+      currentUser.username.charAt(0).toUpperCase();
+    userAvatar.innerHTML = initials;
   }
 }
 
-function login() {
-  const username = document.getElementById('username').value.trim();
-  const password = document.getElementById('password').value.trim();
+function showLoginModal() {
+  const username = prompt('اسم المستخدم:');
+  if (!username) return;
   
-  if (!username || !password) {
-    showAlert('الرجاء إدخال جميع البيانات', 'error');
-    return;
-  }
+  const password = prompt('كلمة المرور:');
+  if (!password) return;
   
-  const transaction = db.transaction(['users'], 'readwrite');
-  const store = transaction.objectStore('users');
-  const index = store.index('username');
-  const request = index.get(username);
-  
-  request.onsuccess = function(e) {
-    const user = e.target.result;
-    
-    if (user && user.password === password) {
-      // تحديث وقت آخر دخول
-      user.lastLogin = new Date().toISOString();
-      store.put(user);
-      
-      // حفظ في localStorage
-      currentUser = {
-        id: user.id,
-        username: user.username,
-        name: user.name,
-        role: user.role
-      };
-      
-      localStorage.setItem('currentUser', JSON.stringify(currentUser));
-      
-      // تحديث الواجهة
-      updateAuthUI();
-      showAlert(`مرحباً ${user.name}!`, 'success');
-      navigateTo('home');
-      
-      // مسح الحقول
-      document.getElementById('username').value = '';
-      document.getElementById('password').value = '';
-    } else {
-      showAlert('اسم المستخدم أو كلمة المرور غير صحيحة', 'error');
-    }
+  // تسجيل الدخول (مثال بسيط)
+  currentUser = {
+    username: username,
+    fullName: username === 'admin' ? 'مدير النظام' : 'مستخدم جديد'
   };
   
-  request.onerror = function(e) {
-    console.error('خطأ في البحث عن المستخدم:', e.target.error);
-    showAlert('حدث خطأ أثناء تسجيل الدخول', 'error');
-  };
+  localStorage.setItem('aandbUser', JSON.stringify(currentUser));
+  updateUserUI();
+  showMessage(`مرحباً ${currentUser.fullName}!`, 'success');
 }
 
-function logout() {
-  currentUser = null;
-  localStorage.removeItem('currentUser');
-  updateAuthUI();
-  showAlert('تم تسجيل الخروج بنجاح', 'success');
-  navigateTo('home');
-}
-
-// ============ رفع التطبيقات ============
-function updateImagePreview(input) {
-  const preview = document.getElementById('imagePreview');
-  if (input.files && input.files[0]) {
-    const file = input.files[0];
-    
-    // التحقق من الحجم (5MB)
-    if (file.size > 5 * 1024 * 1024) {
-      showAlert('حجم الصورة يتجاوز 5 ميجابايت', 'error');
-      input.value = '';
-      preview.innerHTML = '';
-      return;
+// ====== الأسئلة الشائعة ======
+function toggleFAQ(index) {
+  const faqItems = document.querySelectorAll('.faq-item');
+  const clickedItem = faqItems[index - 1];
+  
+  // إغلاق جميع الأسئلة الأخرى
+  faqItems.forEach((item, i) => {
+    if (i !== index - 1) {
+      item.classList.remove('active');
     }
-    
-    const reader = new FileReader();
-    reader.onload = function(e) {
-      preview.innerHTML = `
-        <img src="${e.target.result}" style="max-width: 150px; max-height: 150px; border-radius: var(--ios-radius); border: 2px solid var(--ios-blue);">
-        <div style="color: var(--ios-green); font-size: var(--ios-small); margin-top: 8px;">
-          ✓ ${escapeHtml(file.name)} (${formatBytes(file.size)})
-        </div>
-      `;
-    };
-    reader.readAsDataURL(file);
-  }
-}
-
-function updateFileInfo(input) {
-  const info = document.getElementById('fileInfo');
-  if (input.files && input.files[0]) {
-    const file = input.files[0];
-    info.innerHTML = `
-      <div style="color: var(--ios-green); font-weight: 600;">
-        ✓ ${escapeHtml(file.name)}
-      </div>
-      <div style="color: var(--ios-text-secondary); font-size: var(--ios-small);">
-        الحجم: ${formatBytes(file.size)}
-      </div>
-    `;
-  }
-}
-
-function uploadApp() {
-  // التحقق من تسجيل الدخول
-  if (!currentUser) {
-    showAlert('الرجاء تسجيل الدخول أولاً', 'error');
-    navigateTo('login');
-    return;
-  }
-  
-  // جمع البيانات
-  const name = document.getElementById('appName').value.trim();
-  const description = document.getElementById('appDescription').value.trim();
-  const category = document.getElementById('appCategory').value;
-  const imageFile = document.getElementById('appImage').files[0];
-  const appFile = document.getElementById('appFile').files[0];
-  
-  // التحقق من الحقول المطلوبة
-  if (!name || !description || !category || !appFile) {
-    showAlert('الرجاء إكمال جميع الحقول المطلوبة', 'error');
-    return;
-  }
-  
-  // التحقق من أنظمة التشغيل
-  const supportedOS = [];
-  if (document.getElementById('android').checked) supportedOS.push('android');
-  if (document.getElementById('ios').checked) supportedOS.push('ios');
-  if (document.getElementById('windows').checked) supportedOS.push('windows');
-  
-  if (supportedOS.length === 0) {
-    showAlert('الرجاء اختيار نظام تشغيل واحد على الأقل', 'error');
-    return;
-  }
-  
-  // التحقق من حجم ملف التطبيق (100MB)
-  if (appFile.size > 100 * 1024 * 1024) {
-    showAlert('حجم ملف التطبيق يتجاوز 100 ميجابايت', 'error');
-    return;
-  }
-  
-  // قراءة الملفات
-  const promises = [];
-  
-  if (imageFile) {
-    promises.push(readFileAsDataURL(imageFile));
-  } else {
-    promises.push(Promise.resolve(''));
-  }
-  
-  promises.push(readFileAsArrayBuffer(appFile));
-  
-  Promise.all(promises)
-    .then(([imageData, fileData]) => {
-      // إعداد بيانات التطبيق
-      const appData = {
-        name,
-        description,
-        category,
-        supportedOS,
-        image: imageData,
-        fileName: appFile.name,
-        fileType: appFile.type,
-        fileSize: appFile.size,
-        fileData: fileData,
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-        downloads: 0,
-        uploaderId: currentUser.id,
-        uploaderName: currentUser.name,
-        rating: 0,
-        ratingCount: 0
-      };
-      
-      // حفظ في قاعدة البيانات
-      const transaction = db.transaction(['apps'], 'readwrite');
-      const store = transaction.objectStore('apps');
-      const request = store.add(appData);
-      
-      request.onsuccess = function() {
-        showAlert('تم رفع التطبيق بنجاح!', 'success');
-        clearForm();
-        loadStats();
-        loadLatestApps();
-        navigateTo('home');
-      };
-      
-      request.onerror = function(e) {
-        console.error('خطأ في حفظ التطبيق:', e.target.error);
-        showAlert('حدث خطأ أثناء رفع التطبيق', 'error');
-      };
-    })
-    .catch(error => {
-      console.error('خطأ في قراءة الملفات:', error);
-      showAlert('تعذر قراءة الملفات', 'error');
-    });
-}
-
-function readFileAsDataURL(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = (e) => resolve(e.target.result);
-    reader.onerror = (e) => reject(e.target.error);
-    reader.readAsDataURL(file);
   });
+  
+  // تبديل حالة السؤال المختار
+  clickedItem.classList.toggle('active');
 }
 
-function readFileAsArrayBuffer(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = (e) => resolve(e.target.result);
-    reader.onerror = (e) => reject(e.target.error);
-    reader.readAsArrayBuffer(file);
-  });
-}
-
-function clearForm() {
-  document.getElementById('appName').value = '';
-  document.getElementById('appDescription').value = '';
-  document.getElementById('appCategory').value = '';
-  document.getElementById('appImage').value = '';
-  document.getElementById('appFile').value = '';
-  document.getElementById('imagePreview').innerHTML = '';
-  document.getElementById('fileInfo').innerHTML = '';
+// ====== الرسائل والإشعارات ======
+function showMessage(message, type = 'info') {
+  // إنشاء عنصر الرسالة
+  const messageEl = document.createElement('div');
+  messageEl.style.cssText = `
+    position: fixed;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: ${type === 'success' ? '#00CC6A' : type === 'error' ? '#FF4D4D' : '#2D5BFF'};
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    z-index: 1001;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    animation: fadeIn 0.3s ease;
+    max-width: 90%;
+    text-align: center;
+  `;
   
-  document.getElementById('android').checked = false;
-  document.getElementById('ios').checked = false;
-  document.getElementById('windows').checked = false;
-}
-
-// ============ تنزيل التطبيقات ============
-function downloadApp(appId) {
-  if (!currentUser) {
-    showAlert('الرجاء تسجيل الدخول لتنزيل التطبيقات', 'error');
-    navigateTo('login');
-    return;
-  }
+  const icon = type === 'success' ? 'fa-check-circle' : 
+               type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle';
   
-  const transaction = db.transaction(['apps', 'downloads'], 'readwrite');
-  const appsStore = transaction.objectStore('apps');
-  const downloadsStore = transaction.objectStore('downloads');
+  messageEl.innerHTML = `
+    <i class="fas ${icon}"></i>
+    <span>${message}</span>
+  `;
   
-  const appRequest = appsStore.get(appId);
-  
-  appRequest.onsuccess = function(e) {
-    const app = e.target.result;
-    if (!app) {
-      showAlert('التطبيق غير موجود', 'error');
-      return;
-    }
-    
-    // زيادة عداد التنزيلات
-    app.downloads = (app.downloads || 0) + 1;
-    appsStore.put(app);
-    
-    // تسجيل التنزيل
-    const downloadRecord = {
-      appId: app.id,
-      appName: app.name,
-      userId: currentUser.id,
-      userName: currentUser.name,
-      downloadedAt: new Date().toISOString()
-    };
-    
-    downloadsStore.add(downloadRecord);
-    
-    // تحميل الملف
-    const blob = new Blob([app.fileData], { type: app.fileType || 'application/octet-stream' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = app.fileName || app.name;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    
-    showAlert(`تم تنزيل ${app.name} بنجاح!`, 'success');
-    
-    // تحديث الإحصائيات
-    setTimeout(() => {
-      loadStats();
-      loadLatestApps();
-      loadAllApps();
-    }, 500);
-  };
-}
-
-// ============ دوال مساعدة ============
-function showAlert(message, type = 'info') {
-  const alertEl = document.getElementById('alert');
-  if (!alertEl) return;
-  
-  alertEl.innerHTML = message;
-  alertEl.className = 'alert';
-  alertEl.classList.add('show');
-  
-  // تلوين حسب النوع
-  if (type === 'success') {
-    alertEl.style.borderLeftColor = 'var(--ios-green)';
-  } else if (type === 'error') {
-    alertEl.style.borderLeftColor = 'var(--ios-red)';
-  } else {
-    alertEl.style.borderLeftColor = 'var(--ios-blue)';
-  }
+  document.body.appendChild(messageEl);
   
   setTimeout(() => {
-    alertEl.classList.remove('show');
-  }, 4000);
+    messageEl.style.animation = 'fadeIn 0.3s ease reverse forwards';
+    setTimeout(() => {
+      document.body.removeChild(messageEl);
+    }, 300);
+  }, 3000);
 }
 
-function escapeHtml(text) {
-  if (!text) return '';
-  const div = document.createElement('div');
-  div.textContent = text;
-  return div.innerHTML;
+// ====== تحديث الإحصائيات ======
+function updateStats() {
+  const totalApps = Object.keys(appsData).length;
+  const totalDownloads = Object.values(appsData).reduce((sum, app) => sum + parseInt(app.downloads), 0);
+  
+  document.getElementById('totalApps').textContent = totalApps;
+  document.getElementById('totalDownloads').textContent = (totalDownloads / 1000).toFixed(1) + 'K';
 }
 
-function formatDate(dateString) {
-  const date = new Date(dateString);
-  return date.toLocaleDateString('ar-EG');
-}
-
-function formatBytes(bytes) {
-  if (bytes === 0) return '0 بايت';
-  const k = 1024;
-  const sizes = ['بايت', 'كيلوبايت', 'ميجابايت', 'جيجابايت'];
-  const i = Math.floor(Math.log(bytes) / Math.log(k));
-  return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
-}
-
-// ============ جعل الدوال متاحة عالمياً ============
+// ====== جعل الدوال متاحة عالمياً ======
 window.navigateTo = navigateTo;
+window.showAppDetails = showAppDetails;
 window.downloadApp = downloadApp;
-window.clearForm = clearForm;
-window.uploadApp = uploadApp;
-window.login = login;
-window.logout = logout;
+window.toggleFAQ = toggleFAQ;
+window.showLoginModal = showLoginModal;
+window.toggleMenu = toggleMenu;
+
+// ====== التهيئة النهائية ======
+updateStats();
 </script>
 </body>
 </html>
